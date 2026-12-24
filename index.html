@@ -45,13 +45,8 @@
 <p>项目组在谷光子晶体界面引入局部缺陷，把电磁场集中在小范围内。放入油样后，腔内介电环境改变，谐振峰也随之移动。对照加样前后的曲线，就能察觉材料性质的变化。</p></div>
 <div class="lab"><svg viewBox="0 0 400 205" role="img" aria-label="比较空腔和放入油样后的透射峰"><text x="12" y="22">透射强度</text><path d="M30 32V169H380" fill="none" stroke="#7c9fae"/><text x="339" y="194">频率</text><path id="basecurve" stroke="#a0bccd" stroke-width="3" stroke-dasharray="5 6" fill="none"/><path id="curve" fill="none" stroke="#68eed5" stroke-width="4"/></svg>
 <button id="oil" aria-pressed="false">放入油样</button><output id="peak" aria-live="polite"></output></div></div>
-<div class="demo"><div><i>03　/　雷达探测</i><h3>雷达怎样知道目标在哪里？</h3>
-<p>回声回来得越晚，目标就越远。调频连续波雷达在发射过程中不断改变频率。对静止目标，回波带着稍早的频率返回，和此刻发射信号之间的频率差，就能用来推算距离。</p>
-<p>方向则由波束提供线索。项目组研制的圆极化漏波阵列沿一个方向用频率连续扫描，沿另一个方向通过切换馈电端口选择六个固定波束。两种方式配合，就能在天线不转动的情况下搜索目标。</p></div>
-<div class="lab"><svg viewBox="0 0 400 214" role="img" aria-label="移动静止目标，观察回波往返时间和距离之间的关系"><g fill="none" stroke="#476579"><path d="M20 188A180 180 0 0 1 380 188M80 188A120 120 0 0 1 320 188M140 188A60 60 0 0 1 260 188M20 188H380"/></g><g id="beam"><path d="M200 188L173 12Q200 6 227 12Z" fill="#40dfba" opacity=".25"/><path id="ray" stroke="#7ff7e5" stroke-dasharray="5 4"/><circle id="target" r="8" fill="#ffc475" cx="200"/></g><rect x="177" y="185" width="46" height="9" fill="white" rx="3"/></svg>
-<label>目标距离 <input id="range" type="range" min="2" max="10" value="7" step="1"></label>
-<label>目标方位 <input id="bearing" type="range" min="-36" max="36" value="21"></label><output id="echo"></output></div></div>
-<small>交互图均为原理示意。图像信号强弱和谐振峰位移使用示意值。雷达往返时间按空气中电磁波每秒传播约 30 万千米估算，滑块范围不代表样机性能。</small></section>
+<small>交互图均为原理示意，图像信号强弱和谐振峰位移使用示意值。</small>
+<aside style="margin-top:24px;padding:20px 24px;background:#e6eeeb;border-radius:12px"><i>拓展阅读　/　波束扫描与旋转测速</i><p style="margin:6px 0;font-size:16px">雷达也能通过改变频率来转动波束。这里的圆极化漏波阵列采用人工表面等离激元（SSPP）传输线，与前面介绍的拓扑漏波天线结构不同。另一项实验利用目标旋转引起的回波频率变化，也就是旋转多普勒效应，判断物体转得多快、朝哪个方向转。</p></aside></section>
 <section id="papers"><h2>代表性论文</h2>
 <a class="work" id="ref1" href="https://doi.org/10.1063/5.0251178"><b>01　合成应变与朗道能级　↗</b><span>Applied Physics Letters 126, 051702 (2025)</span>Landau levels induced by synthetic strain in plasmonic metasurface</a>
 <a class="work" id="ref3" href="https://doi.org/10.1002/advs.202404163"><b>02　拓扑波导的端口匹配与漏波辐射　↗</b><span>Advanced Science 11, 2404163 (2024)</span>Terminal-Matched Topological Photonic Substrate-Integrated Waveguides and Antennas for Microwave Systems</a>
@@ -94,8 +89,7 @@ function receive(){let v=by('position').value/100;by('receiver').setAttribute('t
 function spectrum(center){return Array.from({length:341},(_,j)=>(j?'L':'M')+(32+j)+' '+(159-119/(1+((j-center)/17)**2))).join(' ')}
 let oilIn=false;by('basecurve').setAttribute('d',spectrum(222));
 function oilTest(){by('curve').setAttribute('d',spectrum(oilIn?142:222));by('oil').setAttribute('aria-pressed',String(oilIn));by('oil').textContent=oilIn?'移除油样':'放入油样';by('peak').textContent=oilIn?'虚线是空腔参考，实线是加样后的示意曲线':'空腔状态，记录谐振峰的位置'}
-function radar(){let r=+by('range').value,angle=+by('bearing').value;by('beam').setAttribute('transform','rotate('+angle+' 200 188)');by('target').setAttribute('cy',188-r*16);by('ray').setAttribute('d','M200 188V'+(188-r*16));by('echo').textContent=r+' 米　'+angle+'°　回波往返约 '+(r*2/.3).toFixed(1)+' 纳秒'}
-by('position').oninput=receive;by('oil').onclick=()=>{oilIn=!oilIn;oilTest()};by('range').oninput=by('bearing').oninput=radar;receive();oilTest();radar();
+by('position').oninput=receive;by('oil').onclick=()=>{oilIn=!oilIn;oilTest()};receive();oilTest();
 const ratioInput=by('ratio'),widthInput=by('widthControl');
 function sides(){
 const v=Number(ratioInput.value)/100,a=Math.acos(1/v),deg=a*180/Math.PI;
