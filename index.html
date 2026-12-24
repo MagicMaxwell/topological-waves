@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电磁波的边界之旅｜青年科学基金项目 62301104</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#102c40;font:17px/1.85 "Microsoft YaHei","PingFang SC",sans-serif}main,header,footer{width:min(1160px,90%);margin:auto}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:22px}header{padding:22px 0;border-bottom:1px solid #cbd6d6}header b{display:flex;align-items:center;gap:10px}a{color:inherit;text-decoration:none}a:hover{color:#00786e}nav,footer,small{font-size:14px}i,.tag{font: bold 13px/1.6 Consolas,monospace;letter-spacing:.08em;color:#007b72}h1{font-size:clamp(34px,4.35vw,62px);line-height:1.24;margin:18px 0 25px;letter-spacing:-.05em}h1 span{color:#00786e}p{margin:12px 0;color:#405866}.lead{padding:50px 0;display:grid;grid-template-columns: .87fr 1.33fr;align-items:center;gap:5%}.scene{background:#091e32;border-radius:18px;overflow:hidden;color:white;padding:16px 20px;box-shadow:0 12px 32px #153b4920}.scene small{font-size:12px;color:#90b6cc}canvas{width:100%;display:block;aspect-ratio:1.85}.bar{gap:8px}.tabs{display:flex;gap:6px;flex-wrap:wrap}button{cursor:pointer;font:inherit;font-size:14px;padding:6px 14px;border:1px solid #416078;color:#bbd6e6;background:transparent;border-radius:30px}button[aria-pressed=true]{background:#91f3dd;color:#091e32;border-color:#91f3dd}#desc{color:#d4ecf8;font-size:14px;margin:8px 0 0;min-height:3.7em}#control{display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;border-top:1px solid #2b465c;padding-top:10px}input{accent-color:#72edda;width:48%}section{padding:38px 0;border-top:1px solid #cbd6d6}h2{font-size:30px;line-height:1.4;margin:0 0 24px}h3{font-size:21px;margin:6px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}article p{font-size:16px}article a{font-size:14px;color:#00786e;border-bottom:1px solid #8abdb9}.apps{background:#e6eeeb;border:0;padding:28px 32px;border-radius:14px}.apps b{font-size:18px}.apps p{font-size:15px;margin:4px 0}#papers a{display:block;padding:13px 0;border-bottom:1px solid #dce3df;font-size:16px}#papers a:after{content:'↗';float:right;color:#00786e}footer{padding:22px 0 35px;color:#49626d;border-top:1px solid #cbd6d6}footer strong{font-size:16px;color:#102c40} @media(max-width:850px){.grid,.lead{grid-template-columns:1fr;gap:26px}.lead{padding:30px 0}.scene{padding:14px}h1 br{display:block}header{font-size:14px}nav{gap:12px;font-size:13px}nav a:nth-child(2){display:none}footer{display:block}.bar small{display:none}button{padding:6px 10px}.apps{padding:22px}.grid p{margin:5px 0}#papers a{font-size:14px}#control{font-size:13px}input{width:42%}}
+.demo{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;padding:32px 0;border-top:1px solid #cfdbda}.demo h3{font-size:23px}.demo p{font-size:16px}.demo a{color:#00786e;font-size:15px}.lab{background:#092238;color:#e2f3fa;border-radius:16px;text-align:center;padding:18px 22px;font-size:15px}.lab svg{display:block;width:100%;max-height:242px;fill:#d8edf7;font-size:15px;margin-bottom:8px}.lab label,.bars{display:flex;align-items:center;justify-content:center;gap:10px}.lab input{width:58%;cursor:pointer}.bars{margin:8px 0}.bars meter{width:32%;height:16px}meter::-webkit-meter-optimum-value{background:#3bc9b3}#sb::-webkit-meter-optimum-value{background:#ffb960}output{display:block;color:#99f3dd;margin-top:8px;font-size:14px}.lab button{border-color:#8fe3d1}#use small{color:#506873}#use{padding-bottom:35px}@media(max-width:850px){.demo{grid-template-columns:1fr;gap:18px}.lab{padding:14px 10px}.demo h3{font-size:21px}nav a:nth-child(2){display:block}}#papers .work{display:block;padding:18px 0;line-height:1.55}#papers .work span{display:block;font-size:14px;color:#536c76;margin-top:4px}#papers .work:after,#papers .covers a:after{content:none}.covers{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}.covers article{padding:clamp(14px,2.6vw,36px);background:#e8eeef;border-radius:16px}.covers article:nth-child(2){background:#e0ece9}.covers img{display:block;width:82%;max-width:340px;height:auto;margin:0 auto 24px;box-shadow:0 8px 20px #0c273936}.covers h3{line-height:1.35;margin:12px 0}.covers p{line-height:1.6}#papers .covers a{border:0;padding:0;font-size:14px}#papers .actions{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}#papers .actions a{border-bottom:1px solid #94bfb6}#papers h3.showcase{margin-top:36px}#papers article:target{outline:2px solid #00786e}@media(max-width:730px){.covers{grid-template-columns:1fr}.covers article{padding:22px}} </style>
+<header><b><svg width="35" height="32" viewBox="0 0 38 32" fill="none" stroke="#00786e" stroke-width="3"><path d="M2 16Q10 -8 19 16T36 16M2 16Q10 40 19 16T36 16"/><circle cx="19" cy="16" r="3" fill="#00786e"/></svg>拓扑电磁学</b><nav><a href="#physics">物理原理</a><a href="#use">应用</a><a href="#papers">论文</a></nav></header>
+<main>
+<div class="lead"><div><div class="tag">国家自然科学基金青年项目　/　62301104</div><h1>电磁波为何<br>沿着<span>边界</span>走？</h1><p>把两种排列方式不同的微小金属结构拼在一起，它们的交界处就可能出现一条看不见的通道。电磁波沿着这条通道前进，能量大多集中在边界附近。</p><p>这种局限在交界处的波动模式，叫作<strong>拓扑边界态</strong>。</p></div>
+<div class="scene"><div class="bar"><div class="tabs"><button aria-pressed="true">沿界面传播</button><button aria-pressed="false">选择方向</button><button aria-pressed="false">向外辐射</button></div><small>原理示意 · 非实测</small></div>
+<canvas width="1110" height="600" aria-label="电磁波传播示意图"></canvas>
+<div id="control"></div><p id="desc" aria-live="polite"></p></div></div>
+<section id="physics"><h2>从晶格到天线</h2><div class="grid">
+<article><i>01　/　局域</i><h3>为什么能量集中在边界？</h3><p>周期排列的单元构成晶格。在一段特定的频率范围内，电磁波无法在两侧晶格内部自由传播，这段范围叫作带隙。若两侧的能带具有合适的拓扑差异，界面却能支持传播模式。离界面越远，场就越弱。</p><a href="#ref1">读研究论文 ↗</a></article>
+<article><i>02　/　激励</i><h3>怎样让波优先向一侧走？</h3><p>从三个位置发出的波到达界面时，可以在一侧相互增强，在另一侧相互抵消。实验中，研究人员依次激励三支探针，把测得的响应按相邻 120° 的相位差叠加，观察到一侧的响应更强。另一侧仍可能有波传播。</p></article>
+<article><i>03　/　辐射</i><h3>怎样让波离开通道？</h3><p>在波导上开一条宽度周期变化的长槽。沿途各处辐射出的波在特定方向上同相叠加，形成波束。改变频率，波束也随之偏转。项目组实测的主波束扫描范围约为 30°，覆盖天线正上方。</p><a href="#ref3">读研究论文 ↗</a></article>
+</div></section>
+<section id="surface"><h2>波沿着表面走，也能向两侧散开吗？</h2>
+<p>把视线从天线上方移到电路板表面。这里也能发生“辐射”——能量离开中央通道后，仍贴着表面传播。项目组用两种不同的超表面研究了这种侧向泄漏，以及怎样在泄漏与束缚的临界条件下控制波的分布。</p>
+<div class="demo"><div><i>01　/　平面切伦科夫辐射</i><h3>电磁波也能留下“船尾波”吗？</h3>
+<p>船驶过水面，两侧会展开斜向的波纹。在超表面上，研究人员也观察到类似的图样。这里没有移动的船，沿中央通道前进的是电磁波的波峰。</p>
+<p>波峰前进的速度叫作相速度。中央的横电表面波比两侧的横磁表面波相速度更快时，可以激发向两侧斜着传播的波。研究人员改变表面微结构，用微波近场扫描看到，波的传播角度随两种相速度之比改变。</p>
+<a href="#ref6">阅读 Laser &amp; Photonics Reviews 论文 ↗</a></div>
+<div class="lab"><svg viewBox="0 0 400 232" role="img" aria-label="超表面俯视图，金色箭头指向两侧表面波的传播方向"><text x="12" y="20">俯视图</text><rect x="0" y="96" width="400" height="40" fill="#165462"/><path d="M14 116H379m-10 -6 10 6 -10 6" stroke="#81f2da" stroke-width="2" fill="none"/><g id="sidewaves"></g><text x="19" y="121" font-size="14" stroke="#165462" stroke-width="5" paint-order="stroke">中央通道</text><text x="14" y="225" font-size="13">金色箭头表示侧向传播方向</text></svg>
+<label>中央与两侧的相速度比<input id="ratio" style="width:38%" type="range" min="103" max="180" value="125"></label>
+<output id="angleRead"></output></div></div>
+<div class="demo"><div><i>02　/　尺度不变波导</i><h3>通道变宽，波峰间距能保持不变吗？</h3>
+<p>通常，改变波导宽度，波在其中的传播方式也会改变。项目组调节超表面的电磁响应，让波导恰好处在波被束缚和向外泄漏的临界状态。这时，中央区域内的场沿宽度方向分布得很均匀。</p>
+<p>在这种特殊设计下，即使改变中央区域的宽度，有效折射率也保持不变。换句话说，固定频率时，相邻两个波峰沿通道的间距不变。研究人员用 C 波段微波样品做了近场测量，在约 7.8 GHz 时观察到芯区近似均匀的场分布。</p>
+<a href="#ref7">阅读 Exploration 论文 ↗</a></div>
+<div class="lab"><svg viewBox="0 0 400 232" role="img" aria-label="波导宽度可以改变，图中青色波峰之间的水平距离保持不变">
+<defs><linearGradient id="peaks" gradientUnits="userSpaceOnUse" x1="80" x2="140" spreadMethod="repeat"><stop stop-color="#94ffdf"/><stop offset=".5" stop-color="#144053"/><stop offset="1" stop-color="#94ffdf"/></linearGradient></defs>
+<rect id="core" x="20" width="360" y="72" height="88" fill="url(#peaks)" stroke="#84ebdb"/><path d="M140 33H200M140 26V40M200 26V40" stroke="#ffc475" stroke-width="2"/><text x="215" y="38">波峰间距</text><path d="M85 204H302m-10 -6 10 6 -10 6" fill="none" stroke="#91f3dd" stroke-width="2"/><text x="150" y="225">传播方向</text></svg>
+<label>窄<input id="widthControl" aria-label="改变芯区宽度" type="range" min="40" max="136" value="88">宽</label>
+<output id="widthRead"></output></div></div>
+<small>两图为原理示意。第一幅按相位匹配条件计算传播夹角，第二幅展示理想临界模式的芯区，未画出两侧的场。滑块数值不代表实测数据。</small></section><section id="use"><h2>电磁波能帮我们做什么？</h2>
+<div class="demo"><div><i>01　/　无线通信</i><h3>一副天线，怎样同时送出两幅图像？</h3>
+<p>把两幅图像分别装进两个频率不同的无线信号里。两路信号同时进入同一副漏波天线，却在不同方向上最强。把接收天线从一侧移到另一侧，占优势的信号也跟着变了。</p>
+<p>在项目实验中，接收端在相应方向分别还原出两幅图像。两束波仍有重叠，因此方向选通并不意味着另一幅图像的信号完全消失。</p><a href="#ref3">查看双通道传输研究 ↗</a></div>
+<div class="lab"><svg viewBox="0 0 400 192" role="img" aria-label="两个波束同时发射，移动接收天线观察信号强弱"><path d="M200 170Q-30 21 103 34Q169 40 200 170" fill="#2bdcc0" opacity=".48"/><path d="M200 170Q430 21 297 34Q231 40 200 170" fill="#ffb960" opacity=".63"/><path d="M96 48L200 170 304 48" fill="none" stroke="#fff" stroke-dasharray="5 6"/><rect x="135" y="166" width="130" height="9" rx="4" fill="#bdd1dc"/><text x="67" y="22">图像 A</text><text x="276" y="22">图像 B</text><g id="receiver"><circle r="14" fill="#0a2437" stroke="white" stroke-width="3"/><circle r="5" fill="white"/></g></svg>
+<label>接收位置　左 <input type="range" id="position" min="-100" max="100" value="-80"> 右</label>
+<div class="bars">A <meter id="sa" min="0" max="100"></meter> B <meter id="sb" min="0" max="100"></meter></div><output id="which"></output></div></div>
+<div class="demo"><div><i>02　/　传感检测</i><h3>放入油样，为什么会改变透射谱？</h3>
+<p>吹过瓶口会听见特定音调。类似地，电磁谐振腔也有偏好的频率。逐渐改变输入频率，记录有多少信号穿过器件，就能在曲线上找到谐振峰。</p>
+<p>项目组在谷光子晶体界面引入局部缺陷，把电磁场集中在小范围内。放入油样后，腔内介电环境改变，谐振峰也随之移动。对照加样前后的曲线，就能察觉材料性质的变化。</p></div>
+<div class="lab"><svg viewBox="0 0 400 205" role="img" aria-label="比较空腔和放入油样后的透射峰"><text x="12" y="22">透射强度</text><path d="M30 32V169H380" fill="none" stroke="#7c9fae"/><text x="339" y="194">频率</text><path id="basecurve" stroke="#a0bccd" stroke-width="3" stroke-dasharray="5 6" fill="none"/><path id="curve" fill="none" stroke="#68eed5" stroke-width="4"/></svg>
+<button id="oil" aria-pressed="false">放入油样</button><output id="peak" aria-live="polite"></output></div></div>
+<div class="demo"><div><i>03　/　雷达探测</i><h3>雷达怎样知道目标在哪里？</h3>
+<p>回声回来得越晚，目标就越远。调频连续波雷达在发射过程中不断改变频率。对静止目标，回波带着稍早的频率返回，和此刻发射信号之间的频率差，就能用来推算距离。</p>
+<p>方向则由波束提供线索。项目组研制的圆极化漏波阵列沿一个方向用频率连续扫描，沿另一个方向通过切换馈电端口选择六个固定波束。两种方式配合，就能在天线不转动的情况下搜索目标。</p></div>
+<div class="lab"><svg viewBox="0 0 400 214" role="img" aria-label="移动静止目标，观察回波往返时间和距离之间的关系"><g fill="none" stroke="#476579"><path d="M20 188A180 180 0 0 1 380 188M80 188A120 120 0 0 1 320 188M140 188A60 60 0 0 1 260 188M20 188H380"/></g><g id="beam"><path d="M200 188L173 12Q200 6 227 12Z" fill="#40dfba" opacity=".25"/><path id="ray" stroke="#7ff7e5" stroke-dasharray="5 4"/><circle id="target" r="8" fill="#ffc475" cx="200"/></g><rect x="177" y="185" width="46" height="9" fill="white" rx="3"/></svg>
+<label>目标距离 <input id="range" type="range" min="2" max="10" value="7" step="1"></label>
+<label>目标方位 <input id="bearing" type="range" min="-36" max="36" value="21"></label><output id="echo"></output></div></div>
+<small>交互图均为原理示意。图像信号强弱和谐振峰位移使用示意值。雷达往返时间按空气中电磁波每秒传播约 30 万千米估算，滑块范围不代表样机性能。</small></section>
+<section id="papers"><h2>代表性论文</h2>
+<a class="work" id="ref1" href="https://doi.org/10.1063/5.0251178"><b>01　合成应变与朗道能级　↗</b><span>Applied Physics Letters 126, 051702 (2025)</span>Landau levels induced by synthetic strain in plasmonic metasurface</a>
+<a class="work" id="ref3" href="https://doi.org/10.1002/advs.202404163"><b>02　拓扑波导的端口匹配与漏波辐射　↗</b><span>Advanced Science 11, 2404163 (2024)</span>Terminal-Matched Topological Photonic Substrate-Integrated Waveguides and Antennas for Microwave Systems</a>
+<a class="work" id="refACS" href="https://doi.org/10.1021/acsphotonics.4c01147"><b>03　拓扑波导中的可控放大与无线调制　↗</b><span>ACS Photonics 11, 4244–4250 (2024)</span>Controllable Amplified Photonic Topological Insulators for New-Architecture Wireless Systems</a>
+<h3 class="showcase">封面作品展示</h3><p>以下两项研究入选期刊卷首插图（Frontispiece）。点击图片可查看大图。</p>
+<div class="covers">
+<article id="ref6"><a href="lpr.jpg" target="_blank" rel="noopener"><img src="lpr.jpg" alt="Laser &amp; Photonics Reviews 卷首插图，展示三条超表面区域及平面切伦科夫辐射"></a>
+<i>04　/　2024 年第 18 卷第 2 期</i><h3>Laser &amp; Photonics Reviews</h3><b>超表面上的平面切伦科夫辐射</b><p lang="en">Observation of Analog Flatland Cherenkov Radiations on Metasurfaces</p>
+<div class="actions"><a href="https://doi.org/10.1002/lpor.202300763">阅读论文 ↗</a><a href="https://doi.org/10.1002/lpor.202470009">期刊插图原页 ↗</a></div></article>
+<article id="ref7"><a href="exploration.jpg" target="_blank" rel="noopener"><img src="exploration.jpg" alt="Exploration 2026年2月卷首插图，展示超表面晶格与芯区的场分布"></a>
+<i>05　/　2026 年第 6 卷第 1 期</i><h3>Exploration</h3><b>平面内的尺度不变波导</b><p lang="en">Scale-Invariant Waveguiding in Flatland</p>
+<div class="actions"><a href="https://doi.org/10.1002/exp2.70108">阅读论文 ↗</a><a href="https://doi.org/10.1002/exp2.70147">期刊插图原页 ↗</a></div></article>
+</div></section></main>
+<footer><div><strong>拓扑边界态的高效调控及其行波天线应用</strong><br>项目负责人　徐之遐　｜　依托单位　东南大学</div><div>国家自然科学基金资助<br>项目批准号　62301104</div></footer>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),tabs=[...document.querySelectorAll('.tabs button')],ctrl=document.querySelector('#control'),desc=document.querySelector('#desc');
+let mode=0,sign=1,angle=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0;
+function set(m){mode=m;tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===m)));
+ctrl.innerHTML=['<button>暂停</button> <span>青色虚线表示两种晶格的交界</span>','<button>切换旋向</button><span></span>','低频 <input type="range" min="-15" max="15" value="'+angle+'" aria-label="调节示意频率"> 高频 <span></span>'][m];
+desc.textContent=['示意图中的亮点沿界面移动。观察界面两侧，离开边界后，波的振幅迅速减小。','改变激励旋向，优先传播的方向随之改变。亮暗表示两侧响应强弱的差别。','拖动滑块，观察波束如何扫过法向。角度仅为原理示意，不对应具体测量频点。'][m];
+if(m===0){let b=ctrl.querySelector('button');b.textContent=run?'暂停':'播放';b.onclick=()=>{run=!run;b.textContent=run?'暂停':'播放'}}
+if(m===1)ctrl.querySelector('button').onclick=()=>{sign=-sign;update()};
+if(m===2)ctrl.querySelector('input').oninput=e=>{angle=+e.target.value;update()};update()}
+function update(){if(mode)ctrl.querySelector('span').textContent=mode===1?(sign===1?'优先向右传播':'优先向左传播'):'示意 '+angle+'°';draw()}
+function line(x,y,X,Y,col,w=2){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.lineWidth=w;g.strokeStyle=col;g.stroke()}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function label(t,x,y){g.font='25px sans-serif';g.fillStyle='#daeffc';g.fillText(t,x,y)}
+function draw(){g.clearRect(0,0,1110,600);if(mode!==2){
+for(let j=-3;j<3;j++)for(let i=0;i<13;i++){let x=i*96+(j%2?48:0),y=300+(j+.5)*84,r=j<0?24:35;
+for(let k=0;k<6;k++){let a=k*Math.PI/3;dot(x+r*Math.cos(a),y+r*Math.sin(a),6,j<0?'#557fa7':'#32887e')}}
+for(let j=-5;j<=5;j++){let a=Math.exp(-Math.abs(j)*.64);for(let x=8;x<1104;x+=6){let d=x-555;g.globalAlpha=a*(mode===1&&d*sign<0?.21:1);dot(x,300+j*23,2+6*(1+Math.cos((mode?Math.abs(d):x)*.05-phase))/2,'#6bf4d3')}}g.globalAlpha=1;
+g.setLineDash([12,12]);line(0,300,1110,300,'#a1fadc',3);g.setLineDash([]);
+if(mode){for(let k=0;k<3;k++){let a=k*2*Math.PI/3;dot(555+30*Math.cos(a),300+30*Math.sin(a),12,'#ffc075')}label('三探针',508,200)}
+else{label('晶格 A',28,55);label('晶格 B',28,574)}
+for(let i=0;i<6;i++){let x=(phase*20+i*190)%(mode?550:1110);g.shadowColor='#9effec';g.shadowBlur=24;dot(mode?555+sign*x:x,300,8,'#ecfffd');g.shadowBlur=0}
+}else{line(555,30,555,490,'#698ba4');label('法向',575,58);g.save();g.translate(555,485);g.rotate(angle*Math.PI/180);let gr=g.createLinearGradient(0,0,0,-440);gr.addColorStop(0,'#4fefc8bb');gr.addColorStop(1,'#4fefc808');g.fillStyle=gr;g.beginPath();g.moveTo(-72,0);g.lineTo(-154,-435);g.lineTo(154,-435);g.lineTo(72,0);g.fill();for(let i=0;i<8;i++){let y=-((i*55+phase*9)%440);line(-72+y*.12,y,72-y*.12,y,'#8effe2',4)}g.restore();g.fillStyle='#2b5371';g.fillRect(80,485,950,60);for(let x=100;x<1010;x+=2){let h=10+6*Math.cos(x/22);line(x,515-h,x,515+h,'#ffbd6f',3)}label('周期调制槽',480,584)}}
+tabs.forEach((b,i)=>b.onclick=()=>set(i));set(0);let last=0;function tick(t){if(t-last>32){if(run&&!document.hidden){phase+=Math.min(55,t-last)*.004;draw()}last=t}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+const by=id=>document.getElementById(id);
+function receive(){let v=by('position').value/100;by('receiver').setAttribute('transform','translate('+(200+v*104)+' '+(26+v*v*22)+')');by('sa').value=51-42*v;by('sb').value=51+42*v;by('which').textContent=Math.abs(v)<.1?'两个方向的信号强度接近':'图像 '+(v<0?'A':'B')+' 的信号更强'}
+function spectrum(center){return Array.from({length:341},(_,j)=>(j?'L':'M')+(32+j)+' '+(159-119/(1+((j-center)/17)**2))).join(' ')}
+let oilIn=false;by('basecurve').setAttribute('d',spectrum(222));
+function oilTest(){by('curve').setAttribute('d',spectrum(oilIn?142:222));by('oil').setAttribute('aria-pressed',String(oilIn));by('oil').textContent=oilIn?'移除油样':'放入油样';by('peak').textContent=oilIn?'虚线是空腔参考，实线是加样后的示意曲线':'空腔状态，记录谐振峰的位置'}
+function radar(){let r=+by('range').value,angle=+by('bearing').value;by('beam').setAttribute('transform','rotate('+angle+' 200 188)');by('target').setAttribute('cy',188-r*16);by('ray').setAttribute('d','M200 188V'+(188-r*16));by('echo').textContent=r+' 米　'+angle+'°　回波往返约 '+(r*2/.3).toFixed(1)+' 纳秒'}
+by('position').oninput=receive;by('oil').onclick=()=>{oilIn=!oilIn;oilTest()};by('range').oninput=by('bearing').oninput=radar;receive();oilTest();radar();
+const ratioInput=by('ratio'),widthInput=by('widthControl');
+function sides(){
+const v=Number(ratioInput.value)/100,a=Math.acos(1/v),deg=a*180/Math.PI;
+let paths='';
+for(const s of [-1,1])for(const x of [45,128,211]){
+const len=Math.min(148,72/Math.sin(a));
+paths+='<g transform="translate('+x+' '+(116+s*21)+') rotate('+(s*deg)+')" stroke="#ffc475" stroke-width="2" fill="none"><path d="M0 0H'+len+'l-9 -5m9 5l-9 5"/></g>'}
+by('sidewaves').innerHTML=paths;
+by('angleRead').textContent='相速度比 '+v.toFixed(2)+'　与通道轴线夹角 '+deg.toFixed(1)+'°'}
+function widths(){const w=Number(widthInput.value);by('core').setAttribute('height',w);by('core').setAttribute('y',116-w/2);by('widthRead').textContent='芯区相对宽度 '+(w/88).toFixed(2)+' 倍　波峰间距不变'}
+ratioInput.oninput=sides;widthInput.oninput=widths;sides();widths();</script></html>
+
